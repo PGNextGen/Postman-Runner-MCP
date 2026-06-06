@@ -1,0 +1,10 @@
+{
+  "id": "env-001",
+  "name": "Test Environment",
+  "values": [
+    { "key": "base_url", "value": "https://jsonplaceholder.typicode.com", "enabled": true },
+    { "key": "api_key", "value": "test-key-abc123", "enabled": true },
+    { "key": "timeout", "value": "30", "enabled": true },
+    { "key": "disabled_var", "value": "should-not-load", "enabled": false }
+  ]
+}

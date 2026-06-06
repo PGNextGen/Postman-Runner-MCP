@@ -1,0 +1,55 @@
+[project]
+name = "postman-runner-mcp"
+version = "1.0.0"
+description = "An MCP server that executes Postman collections and returns structured test results. Enables LLMs to run API tests, chain variables, handle auth, and analyze outcomes."
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    { name = "Piyush Gupta", email = "pgengineered@gmail.com" },
+]
+keywords = ["mcp", "postman", "api-testing", "collection-runner"]
+readme = "README.md"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+]
+dependencies = ["mcp[cli]"]
+
+[project.optional-dependencies]
+js = ["dukpy>=0.4.0"]
+all = ["dukpy>=0.4.0"]
+
+[project.scripts]
+postman-runner-mcp = "postman_runner_mcp.server:main"
+
+[project.urls]
+Homepage = "https://github.com/PGNextGen/Postman-Runner-MCP"
+Repository = "https://github.com/PGNextGen/Postman-Runner-MCP"
+Issues = "https://github.com/PGNextGen/Postman-Runner-MCP/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/postman_runner_mcp"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "ANN", "B", "A", "COM", "C4", "PT"]
+ignore = ["ANN101", "ANN102", "ANN401"]
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
